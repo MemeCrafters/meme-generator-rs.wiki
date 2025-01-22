@@ -1,6 +1,6 @@
 from io import BytesIO
 from pathlib import Path
-from typing import Union
+from typing import Any, Union
 
 import filetype
 from meme_generator import (
@@ -25,13 +25,13 @@ image_path.mkdir(exist_ok=True, parents=True)
 thumb_path.mkdir(exist_ok=True, parents=True)
 
 
-def generate_image(meme: Meme):
-    name = meme_image_name(meme)
+def generate_image(meme: Meme, options: dict[str, Any] = {}):
+    name = meme_image_name(meme, options)
     for path in image_path.iterdir():
         if name == path.stem:
             return
 
-    result = meme.generate_preview()
+    result = meme.generate_preview(options)
     if not isinstance(result, bytes):
         raise RuntimeError(f"Failed to generate image for {meme.key}: {result}")
     ext = filetype.guess_extension(result)
@@ -54,13 +54,24 @@ def generate_image(meme: Meme):
         f.write(content_resized)
 
 
-def meme_image_name(meme: Meme) -> str:
-    return f"{meme.key}_{meme.info.date_modified.strftime('%y%m%d')}"
+def meme_image_name(meme: Meme, options: dict[str, Any] = {}) -> str:
+    name = f"{meme.key}_{meme.info.date_modified.strftime('%y%m%d')}"
+    if options:
+        name += "_" + "_".join(f"{key}_{value}" for key, value in options.items())
+    return name
 
 
 def generate_preview_images():
     for meme in memes:
         generate_image(meme)
+
+        for option in meme.info.params.options:
+            if isinstance(option, BooleanOption):
+                generate_image(meme, {option.name: True})
+            elif isinstance(option, StringOption):
+                if option.choices:
+                    for value in option.choices:
+                        generate_image(meme, {option.name: value})
 
 
 def meme_doc(meme: Meme) -> str:
@@ -128,8 +139,8 @@ def meme_doc(meme: Meme) -> str:
 
     options = "\n".join([option_doc(option) for option in params.options])
 
-    def image_doc(meme: Meme) -> str:
-        name = meme_image_name(meme)
+    def image_doc(meme: Meme, options: dict[str, Any] = {}) -> str:
+        name = meme_image_name(meme, options)
         img_path = Path()
         tmb_path = Path()
         for path in image_path.iterdir():
@@ -141,6 +152,22 @@ def meme_doc(meme: Meme) -> str:
         return f"[![]({tmb_path})]({img_path})"
 
     preview_image = image_doc(meme)
+
+    for option in meme.info.params.options:
+        if isinstance(option, BooleanOption):
+            preview_image += (
+                "\n\n"
+                + f'> 选项：{{"{option.name}": True}}\n\n'
+                + image_doc(meme, {option.name: True})
+            )
+        elif isinstance(option, StringOption):
+            if option.choices:
+                for value in option.choices:
+                    preview_image += (
+                        "\n\n"
+                        + f'> 选项：{{"{option.name}": "{value}"}}\n\n'
+                        + image_doc(meme, {option.name: value})
+                    )
 
     return (
         f"## {meme.key}\n\n"
