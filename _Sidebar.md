@@ -20,5 +20,6 @@
 
 ### 其他
 
+* [软件根目录](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E8%BD%AF%E4%BB%B6%E6%A0%B9%E7%9B%AE%E5%BD%95)
 * [加载其他表情](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E5%8A%A0%E8%BD%BD%E5%85%B6%E4%BB%96%E8%A1%A8%E6%83%85)
 * [新表情编写指北](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E6%96%B0%E8%A1%A8%E6%83%85%E7%BC%96%E5%86%99%E6%8C%87%E5%8C%97)
