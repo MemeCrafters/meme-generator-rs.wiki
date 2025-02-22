@@ -588,6 +588,6 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/memes/pe
 
 响应示例：
 
-![result.gif](https://s2.loli.net/2025/02/01/SFUevmPxBuRA5GD.gif)
+![result.gif](https://s2.loli.net/2025/02/22/85Rqmrdexfy1vkX.gif)
 
 </details>
