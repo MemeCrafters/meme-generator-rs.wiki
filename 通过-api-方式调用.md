@@ -29,7 +29,6 @@ if __name__ == "__main__":
 
 更完整的使用方式可以参考 [nonebot-plugin-memes-api](https://github.com/noneplugin/nonebot-plugin-memes-api)
 
-
 ## API 文档
 
 ### 获取版本号
@@ -50,6 +49,7 @@ curl 'http://127.0.0.1:2233/meme/version'
 ```
 0.2.0-beta.6
 ```
+
 </details>
 
 ### 获取表情名列表
@@ -58,7 +58,7 @@ curl 'http://127.0.0.1:2233/meme/version'
 
 **请求方式：** GET
 
-**json回复：** list(str)
+**json 回复：** list(str)
 
 <details>
 <summary>请求示例：</summary>
@@ -70,8 +70,20 @@ curl 'http://127.0.0.1:2233/meme/keys'
 响应示例：
 
 ```json
-["5000choyen","abstinence","ace_attorney_dialog","acg_entrance","add_chaos","addiction","alike","alipay","always","always_like"]
+[
+  "5000choyen",
+  "abstinence",
+  "ace_attorney_dialog",
+  "acg_entrance",
+  "add_chaos",
+  "addiction",
+  "alike",
+  "alipay",
+  "always",
+  "always_like"
+]
 ```
+
 </details>
 
 ### 获取表情信息列表
@@ -80,7 +92,7 @@ curl 'http://127.0.0.1:2233/meme/keys'
 
 **请求方式：** GET
 
-**json回复：** list(`MemeInfo`)
+**json 回复：** list(`MemeInfo`)
 
 `MemeInfo` 对象：
 
@@ -141,11 +153,11 @@ curl 'http://127.0.0.1:2233/meme/keys'
 
 ```json
 {
-    "pattern": "(?P<name>\S+)正在玩(?P<game>\S+)",
-    "humanized": "xx正在玩xx",
-    "names": ["{name}"],
-    "texts": ["{game}"],
-    "options": {}
+  "pattern": "(?P<name>S+)正在玩(?P<game>S+)",
+  "humanized": "xx正在玩xx",
+  "names": ["{name}"],
+  "texts": ["{game}"],
+  "options": {}
 }
 ```
 
@@ -160,182 +172,170 @@ curl 'http://127.0.0.1:2233/meme/infos'
 
 ```json
 [
-    {
-        "key": "petpet",
-        "params": {
-            "min_images": 1,
-            "max_images": 1,
-            "min_texts": 0,
-            "max_texts": 0,
-            "default_texts": [],
-            "options": [
-                {
-                    "type": "boolean",
-                    "name": "circle",
-                    "default": false,
-                    "description": "是否将图片变为圆形",
-                    "parser_flags": {
-                        "short": true,
-                        "long": true,
-                        "short_aliases": [
-                            "圆"
-                        ],
-                        "long_aliases": []
-                    }
-                }
-            ]
-        },
-        "keywords": [
-            "摸",
-            "摸摸",
-            "摸头",
-            "rua"
-        ],
-        "shortcuts": [],
-        "tags": [],
-        "date_created": "2021-08-01T00:00:00+08:00",
-        "date_modified": "2021-08-01T00:00:00+08:00"
+  {
+    "key": "petpet",
+    "params": {
+      "min_images": 1,
+      "max_images": 1,
+      "min_texts": 0,
+      "max_texts": 0,
+      "default_texts": [],
+      "options": [
+        {
+          "type": "boolean",
+          "name": "circle",
+          "default": false,
+          "description": "是否将图片变为圆形",
+          "parser_flags": {
+            "short": true,
+            "long": true,
+            "short_aliases": ["圆"],
+            "long_aliases": []
+          }
+        }
+      ]
     },
-    {
-        "key": "genshin_eat",
-        "params": {
-            "min_images": 1,
-            "max_images": 1,
-            "min_texts": 0,
-            "max_texts": 0,
-            "default_texts": [],
-            "options": [
-                {
-                    "type": "string",
-                    "name": "character",
-                    "default": null,
-                    "choices": [
-                        "hutao",
-                        "keqing",
-                        "klee",
-                        "nilou",
-                        "yae_miko",
-                        "zhongli"
-                    ],
-                    "description": "角色名",
-                    "parser_flags": {
-                        "short": true,
-                        "long": true,
-                        "short_aliases": [],
-                        "long_aliases": []
-                    }
-                }
-            ]
-        },
-        "keywords": [
-            "原神吃"
-        ],
-        "shortcuts": [
-            {
-                "pattern": "胡桃吃",
-                "humanized": null,
-                "names": [],
-                "texts": [],
-                "options": {
-                    "character": "hutao"
-                }
-            },
-            {
-                "pattern": "刻晴吃",
-                "humanized": null,
-                "names": [],
-                "texts": [],
-                "options": {
-                    "character": "keqing"
-                }
-            },
-            {
-                "pattern": "可莉吃",
-                "humanized": null,
-                "names": [],
-                "texts": [],
-                "options": {
-                    "character": "klee"
-                }
-            },
-            {
-                "pattern": "妮露吃",
-                "humanized": null,
-                "names": [],
-                "texts": [],
-                "options": {
-                    "character": "nilou"
-                }
-            },
-            {
-                "pattern": "(?:八重神子|神子|八重)吃",
-                "humanized": "八重神子吃",
-                "names": [],
-                "texts": [],
-                "options": {
-                    "character": "yae_miko"
-                }
-            },
-            {
-                "pattern": "钟离吃",
-                "humanized": null,
-                "names": [],
-                "texts": [],
-                "options": {
-                    "character": "zhongli"
-                }
-            }
-        ],
-        "tags": [
-            "刻晴",
-            "胡桃",
-            "钟离",
-            "可莉",
-            "妮露",
-            "米哈游",
-            "原神",
-            "八重神子"
-        ],
-        "date_created": "2024-08-06T00:00:00+08:00",
-        "date_modified": "2024-08-10T00:00:00+08:00"
+    "keywords": ["摸", "摸摸", "摸头", "rua"],
+    "shortcuts": [],
+    "tags": [],
+    "date_created": "2021-08-01T00:00:00+08:00",
+    "date_modified": "2021-08-01T00:00:00+08:00"
+  },
+  {
+    "key": "genshin_eat",
+    "params": {
+      "min_images": 1,
+      "max_images": 1,
+      "min_texts": 0,
+      "max_texts": 0,
+      "default_texts": [],
+      "options": [
+        {
+          "type": "string",
+          "name": "character",
+          "default": null,
+          "choices": [
+            "hutao",
+            "keqing",
+            "klee",
+            "nilou",
+            "yae_miko",
+            "zhongli"
+          ],
+          "description": "角色名",
+          "parser_flags": {
+            "short": true,
+            "long": true,
+            "short_aliases": [],
+            "long_aliases": []
+          }
+        }
+      ]
     },
-    {
-        "key": "look_flat",
-        "params": {
-            "min_images": 1,
-            "max_images": 1,
-            "min_texts": 0,
-            "max_texts": 1,
-            "default_texts": [
-                "可恶...被人看扁了"
-            ],
-            "options": [
-                {
-                    "type": "float",
-                    "name": "ratio",
-                    "default": 2.0,
-                    "minimum": 1.0,
-                    "maximum": 10.0,
-                    "description": "图片“压扁”比例",
-                    "parser_flags": {
-                        "short": true,
-                        "long": true,
-                        "short_aliases": [],
-                        "long_aliases": []
-                    }
-                }
-            ]
-        },
-        "keywords": [
-            "看扁"
-        ],
-        "shortcuts": [],
-        "tags": [],
-        "date_created": "2022-10-06T00:00:00+08:00",
-        "date_modified": "2023-02-14T00:00:00+08:00"
-    }
+    "keywords": ["原神吃"],
+    "shortcuts": [
+      {
+        "pattern": "胡桃吃",
+        "humanized": null,
+        "names": [],
+        "texts": [],
+        "options": {
+          "character": "hutao"
+        }
+      },
+      {
+        "pattern": "刻晴吃",
+        "humanized": null,
+        "names": [],
+        "texts": [],
+        "options": {
+          "character": "keqing"
+        }
+      },
+      {
+        "pattern": "可莉吃",
+        "humanized": null,
+        "names": [],
+        "texts": [],
+        "options": {
+          "character": "klee"
+        }
+      },
+      {
+        "pattern": "妮露吃",
+        "humanized": null,
+        "names": [],
+        "texts": [],
+        "options": {
+          "character": "nilou"
+        }
+      },
+      {
+        "pattern": "(?:八重神子|神子|八重)吃",
+        "humanized": "八重神子吃",
+        "names": [],
+        "texts": [],
+        "options": {
+          "character": "yae_miko"
+        }
+      },
+      {
+        "pattern": "钟离吃",
+        "humanized": null,
+        "names": [],
+        "texts": [],
+        "options": {
+          "character": "zhongli"
+        }
+      }
+    ],
+    "tags": [
+      "刻晴",
+      "胡桃",
+      "钟离",
+      "可莉",
+      "妮露",
+      "米哈游",
+      "原神",
+      "八重神子"
+    ],
+    "date_created": "2024-08-06T00:00:00+08:00",
+    "date_modified": "2024-08-10T00:00:00+08:00"
+  },
+  {
+    "key": "look_flat",
+    "params": {
+      "min_images": 1,
+      "max_images": 1,
+      "min_texts": 0,
+      "max_texts": 1,
+      "default_texts": ["可恶...被人看扁了"],
+      "options": [
+        {
+          "type": "float",
+          "name": "ratio",
+          "default": 2.0,
+          "minimum": 1.0,
+          "maximum": 10.0,
+          "description": "图片“压扁”比例",
+          "parser_flags": {
+            "short": true,
+            "long": true,
+            "short_aliases": [],
+            "long_aliases": []
+          }
+        }
+      ]
+    },
+    "keywords": ["看扁"],
+    "shortcuts": [],
+    "tags": [],
+    "date_created": "2022-10-06T00:00:00+08:00",
+    "date_modified": "2023-02-14T00:00:00+08:00"
+  }
 ]
 ```
+
 </details>
 
 ### 搜索表情
@@ -344,14 +344,14 @@ curl 'http://127.0.0.1:2233/meme/infos'
 
 **请求方式：** GET
 
-**URL参数：**
+**URL 参数：**
 
 | 参数名       | 类型 | 内容             | 是否必要 | 备注 |
 | ------------ | ---- | ---------------- | -------- | ---- |
 | query        | str  | 关键词           | 是       |      |
 | include_tags | bool | 是否搜索表情标签 | 否       |      |
 
-**json回复：** list(str)
+**json 回复：** list(str)
 
 <details>
 <summary>请求示例：</summary>
@@ -359,11 +359,24 @@ curl 'http://127.0.0.1:2233/meme/infos'
 ```bash
 curl 'http://127.0.0.1:2233/meme/search?query=%E7%B1%B3&include_tags=true'
 ```
+
 响应示例：
 
 ```json
-["bronya_holdsign","captain","firefly_holdsign","genshin_eat","hutao_bite","klee_eat","lost_dog","mihoyo","nahida_bite","painter"]
+[
+  "bronya_holdsign",
+  "captain",
+  "firefly_holdsign",
+  "genshin_eat",
+  "hutao_bite",
+  "klee_eat",
+  "lost_dog",
+  "mihoyo",
+  "nahida_bite",
+  "painter"
+]
 ```
+
 </details>
 
 ### 渲染表情列表图片
@@ -401,6 +414,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 响应示例：
 
 ![result.png](https://s2.loli.net/2025/02/01/Is5en9owSt4juVM.png)
+
 </details>
 
 ### 渲染表情统计图片
@@ -429,6 +443,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 响应示例：
 
 ![result.png](https://s2.loli.net/2025/02/01/GtnIRJWZaHgwV8E.png)
+
 </details>
 
 <details>
@@ -441,6 +456,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 响应示例：
 
 ![result.png](https://s2.loli.net/2025/02/01/aqRb8xUnzIWOJeA.png)
+
 </details>
 
 ### 获取表情信息
@@ -455,7 +471,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 | ------ | ---- | ------ | ---- |
 | key    | str  | 表情名 |      |
 
-**json回复：** `MemeInfo`
+**json 回复：** `MemeInfo`
 
 <details>
 <summary>请求示例：</summary>
@@ -468,42 +484,36 @@ curl 'http://127.0.0.1:2233/memes/petpet/info'
 
 ```json
 {
-    "key": "petpet",
-    "params": {
-        "min_images": 1,
-        "max_images": 1,
-        "min_texts": 0,
-        "max_texts": 0,
-        "default_texts": [],
-        "options": [
-            {
-                "type": "boolean",
-                "name": "circle",
-                "default": false,
-                "description": "是否将图片变为圆形",
-                "parser_flags": {
-                    "short": true,
-                    "long": true,
-                    "short_aliases": [
-                        "圆"
-                    ],
-                    "long_aliases": []
-                }
-            }
-        ]
-    },
-    "keywords": [
-        "摸",
-        "摸摸",
-        "摸头",
-        "rua"
-    ],
-    "shortcuts": [],
-    "tags": [],
-    "date_created": "2021-08-01T00:00:00+08:00",
-    "date_modified": "2021-08-01T00:00:00+08:00"
+  "key": "petpet",
+  "params": {
+    "min_images": 1,
+    "max_images": 1,
+    "min_texts": 0,
+    "max_texts": 0,
+    "default_texts": [],
+    "options": [
+      {
+        "type": "boolean",
+        "name": "circle",
+        "default": false,
+        "description": "是否将图片变为圆形",
+        "parser_flags": {
+          "short": true,
+          "long": true,
+          "short_aliases": ["圆"],
+          "long_aliases": []
+        }
+      }
+    ]
+  },
+  "keywords": ["摸", "摸摸", "摸头", "rua"],
+  "shortcuts": [],
+  "tags": [],
+  "date_created": "2021-08-01T00:00:00+08:00",
+  "date_modified": "2021-08-01T00:00:00+08:00"
 }
 ```
+
 </details>
 
 ### 获取表情预览
@@ -528,6 +538,7 @@ curl 'http://127.0.0.1:2233/memes/petpet/preview' -o result.gif
 响应示例：
 
 ![result.gif](https://s2.loli.net/2025/02/01/eMONvtfT4A1g7Io.gif)
+
 </details>
 
 ### 制作表情
@@ -544,12 +555,12 @@ curl 'http://127.0.0.1:2233/memes/petpet/preview' -o result.gif
 
 **表单参数：**
 
-| 参数名     | 类型           | 内容                     | 是否必要 | 备注 |
-| ---------- | -------------- | ------------------------ | -------- | ---- |
-| images     | list(`Image`)  | 图片列表                 | 是       |      |
-| image_data | dict(str, str) | 图片文件 base64 数据字典 | 是       |      |
-| texts      | list(str)      | 文本列表                 | 是       |      |
-| options    | dict           | 表情选项                 | 是       |      |
+| 参数名     | 类型                   | 内容         | 是否必要 | 备注 |
+| ---------- | ---------------------- | ------------ | -------- | ---- |
+| images     | list(`Image`)          | 图片列表     | 是       |      |
+| image_data | dict(str, `ImageData`) | 图片数据字典 | 是       |      |
+| texts      | list(str)              | 文本列表     | 是       |      |
+| options    | dict                   | 表情选项     | 是       |      |
 
 `Image` 对象：
 
@@ -558,16 +569,25 @@ curl 'http://127.0.0.1:2233/memes/petpet/preview' -o result.gif
 | name | str  | 图片名  |                                  |
 | id   | str  | 图片 id | 仅用于区分同一次请求中的不同图片 |
 
-`image_data` 为图片 id 与图片文件 base64 数据对应的字典
+`ImageData` 对象：
+
+| 字段    | 类型 | 内容             | 备注                           |
+| ------- | ---- | ---------------- | ------------------------------ |
+| type    | str  | 数据类型         | 可选项："url"、"path"、"data"  |
+| url     | str  | 图片链接         | 当 "type" 为 "url" 时必须传入  |
+| headers | str  | HTTP 请求头      | 当 "type" 为 "url" 时可选传入  |
+| path    | str  | 图片路径         | 当 "type" 为 "path" 时必须传入 |
+| data    | str  | 图片 base64 数据 | 当 "type" 为 "data" 时必须传入 |
 
 <details>
 <summary>请求示例：</summary>
 
 ```bash
-curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/memes/petpet' -d '{"images":[{"name":"test","id":"image1"}],"image_data":{"image1":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAC4jAAAuIwF4pT92AAAADElEQVQImWNg+M8AAAICAQAuFKzOAAAAAElFTkSuQmCC"},"texts":[],"options":{}}' -o result.gif
+curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/memes/petpet' -d '{"images":[{"name":"test","id":"image1"}],"image_data":{"image1":{"type":"url","url":"https://s2.loli.net/2023/03/26/4URd1BKj3ToycLl.png"}},"texts":[],"options":{}}' -o result.gif
 ```
 
 响应示例：
 
 ![result.gif](https://s2.loli.net/2025/02/01/SFUevmPxBuRA5GD.gif)
+
 </details>
