@@ -11,7 +11,7 @@ def main():
 
     payload = {
         "images": [{"name": "test", "id": "image1"}],
-        "image_data": {"image1": base64_data},
+        "image_data": {"image1": {"type": data, "data": base64_data}},
         "texts": [],
         "options": {"circle": True},
     }
