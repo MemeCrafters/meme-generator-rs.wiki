@@ -603,7 +603,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 <details>
 <summary>图片操作</summary>
 
-##### 查看图片信息
+### 查看图片信息
 
 > /meme/tools/image_operations/inspect
 
@@ -648,7 +648,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### 水平翻转
+### 水平翻转
 
 > /meme/tools/image_operations/flip_horizontal
 
@@ -673,7 +673,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### 竖直翻转
+### 竖直翻转
 
 > /meme/tools/image_operations/flip_vertical
 
@@ -698,7 +698,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### 旋转
+### 旋转
 
 > /meme/tools/image_operations/rotate
 
@@ -724,7 +724,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### 调整大小
+### 调整大小
 
 > /meme/tools/image_operations/resize
 
@@ -751,7 +751,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### 裁剪
+### 裁剪
 
 > /meme/tools/image_operations/crop
 
@@ -780,7 +780,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### 灰度化
+### 灰度化
 
 > /meme/tools/image_operations/grayscale
 
@@ -805,7 +805,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### 反色
+### 反色
 
 > /meme/tools/image_operations/invert
 
@@ -830,7 +830,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### 水平拼接
+### 水平拼接
 
 > /meme/tools/image_operations/merge_horizontal
 
@@ -855,7 +855,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### 竖直拼接
+### 竖直拼接
 
 > /meme/tools/image_operations/merge_vertical
 
@@ -880,7 +880,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### gif 分解
+### gif 分解
 
 > /meme/tools/image_operations/gif_split
 
@@ -917,7 +917,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### gif 合成
+### gif 合成
 
 > /meme/tools/image_operations/gif_merge
 
@@ -943,7 +943,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### gif 倒放
+### gif 倒放
 
 > /meme/tools/image_operations/gif_reverse
 
@@ -968,7 +968,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/meme/too
 
 </details>
 
-##### gif 调整帧间隔
+### gif 调整帧间隔
 
 > /meme/tools/image_operations/gif_change_duration
 
