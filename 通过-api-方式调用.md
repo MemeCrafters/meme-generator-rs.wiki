@@ -33,7 +33,7 @@ if __name__ == "__main__":
     main()
 ```
 
-更完整的使用方式可以参考 [nonebot-plugin-memes-api](https://github.com/noneplugin/nonebot-plugin-memes-api)
+更完整的使用方式可以参考 [nonebot-plugin-memes-api](https://github.com/MemeCrafters/nonebot-plugin-memes-api)
 
 ## API 文档
 
