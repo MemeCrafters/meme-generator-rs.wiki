@@ -19,4 +19,4 @@ if __name__ == "__main__":
     main()
 ```
 
-更完整的使用方式可以参考 [nonebot-plugin-memes](https://github.com/noneplugin/nonebot-plugin-memes)
+更完整的使用方式可以参考 [nonebot-plugin-memes](https://github.com/MemeCrafters/nonebot-plugin-memes)
