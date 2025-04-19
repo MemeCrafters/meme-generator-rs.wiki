@@ -10,7 +10,7 @@ def main():
         base64_data = base64.b64encode(f.read()).decode()
 
     url = "http://127.0.0.1:2233/image/upload"
-    payload = {"type": data, "data": base64_data}
+    payload = {"type": "data", "data": base64_data}
     resp = httpx.post(url, json=payload)
     image_id = resp.json()["image_id"]
 
