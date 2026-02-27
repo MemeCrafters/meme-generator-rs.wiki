@@ -9,6 +9,7 @@
 
 ### 使用
 
+* [通过 Web 前端使用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87-Web-%E5%89%8D%E7%AB%AF%E4%BD%BF%E7%94%A8)
 * [通过命令行使用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87%E5%91%BD%E4%BB%A4%E8%A1%8C%E4%BD%BF%E7%94%A8)
 * [通过 python 程序调用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87-python-%E7%A8%8B%E5%BA%8F%E8%B0%83%E7%94%A8)
 * [通过 api 方式调用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87-api-%E6%96%B9%E5%BC%8F%E8%B0%83%E7%94%A8)
