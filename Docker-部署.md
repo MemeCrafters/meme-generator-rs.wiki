@@ -8,4 +8,4 @@ docker run -d \
   meetwq/meme-generator-rs:main
 ```
 
-运行后可通过 api 方式调用
+运行后可通过 API 方式调用

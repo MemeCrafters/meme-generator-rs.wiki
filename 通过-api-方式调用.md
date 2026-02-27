@@ -1,4 +1,6 @@
-以下是简单的 python 调用示例：
+# 通过 API 方式调用
+
+以下是简单的 Python 调用示例：
 
 ```python
 import base64
@@ -53,7 +55,7 @@ if __name__ == "__main__":
 | path    | str  | 图片路径         | 当 "type" 为 "path" 时必须传入 |
 | data    | str  | 图片 base64 数据 | 当 "type" 为 "data" 时必须传入 |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -86,7 +88,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/image/up
 | ---- | ---- | -------- | ---- |
 | file | file | 图片文件 | 必填 |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -166,7 +168,7 @@ curl 'http://127.0.0.1:2233/meme/version'
 | sort_by      | str  | 排序方式 | 否       | 可选项：`key`（按表情名排序）、`keywords`（按表情关键词排序）、`keywords_pinyin`（按表情关键词拼音排序）、`date_created`（按表情创建时间排序）、`date_modified`（按表情修改时间排序），默认值：`key` |
 | sort_reverse | bool | 是否倒序 | 否       | 默认值：`false`                                                                                                                                                                                               |
 
-**json 回复：** list(str)
+**JSON 回复：** list(str)
 
 <details>
 <summary>请求示例：</summary>
@@ -207,7 +209,7 @@ curl 'http://127.0.0.1:2233/meme/keys?sort_by=keywords_pinyin&sort_reverse=false
 | sort_by      | str  | 排序方式 | 否       | 可选项：`key`（按表情名排序）、`keywords`（按表情关键词排序）、`keywords_pinyin`（按表情关键词拼音排序）、`date_created`（按表情创建时间排序）、`date_modified`（按表情修改时间排序），默认值：`key` |
 | sort_reverse | bool | 是否倒序 | 否       | 默认值：`false`                                                                                                                                                                                               |
 
-**json 回复：** list(`MemeInfo`)
+**JSON 回复：** list(`MemeInfo`)
 
 `MemeInfo` 对象：
 
@@ -466,7 +468,7 @@ curl 'http://127.0.0.1:2233/meme/infos?sort_by=keywords_pinyin&sort_reverse=fals
 | query        | str  | 关键词           | 是       |      |
 | include_tags | bool | 是否搜索表情标签 | 否       |      |
 
-**json 回复：** list(str)
+**JSON 回复：** list(str)
 
 <details>
 <summary>请求示例：</summary>
@@ -506,7 +508,7 @@ curl 'http://127.0.0.1:2233/meme/search?query=%E7%B1%B3&include_tags=true'
 | ------ | ---- | ------ | ---- |
 | key    | str  | 表情名 |      |
 
-**json 回复：** `MemeInfo`
+**JSON 回复：** `MemeInfo`
 
 <details>
 <summary>请求示例：</summary>
@@ -569,7 +571,7 @@ curl 'http://127.0.0.1:2233/memes/petpet/info'
 | ------- | ------------------- | -------- | -------- | ---- |
 | options | dict(str, `object`) | 预览选项 | 否       | 同对应表情的 options |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -623,7 +625,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/memes/pe
 | name | str  | 图片名  |      |
 | id   | str  | 图片 id |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -672,7 +674,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/memes/pe
 | hot      | bool | 是否热门 |      |
 | new      | bool | 是否最新 |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -712,7 +714,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/re
 
 `Data` 为包含统计项与统计数值的列表，如：`["petpet", 10]`
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -762,7 +764,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/re
 | -------- | ---- | ------- | -------- | ---- |
 | image_id | str  | 图片 id | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段             | 类型          | 内容           | 备注 |
 | ---------------- | ------------- | -------------- | ---- |
@@ -805,7 +807,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | -------- | ---- | ------- | -------- | ---- |
 | image_id | str  | 图片 id | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -838,7 +840,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | -------- | ---- | ------- | -------- | ---- |
 | image_id | str  | 图片 id | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -872,7 +874,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | image_id | str           | 图片 id  | 是       |      |
 | degrees  | float \| null | 旋转角度 | 否       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -882,7 +884,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 <summary>请求示例：</summary>
 
 ```bash
-curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/image_operations/rotate' -d '{"image_id":"68b43ce0b712c2d5e405b6ee06bccc6e"},"degrees":30}'
+curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/image_operations/rotate' -d '{"image_id":"68b43ce0b712c2d5e405b6ee06bccc6e","degrees":30}'
 ```
 
 响应示例：
@@ -907,7 +909,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | width    | num \| null | 图片宽度 | 否       |      |
 | height   | num \| null | 图片高度 | 否       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -917,7 +919,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 <summary>请求示例：</summary>
 
 ```bash
-curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/image_operations/resize' -d '{"image_id":"68b43ce0b712c2d5e405b6ee06bccc6e"},"width":50,"height":50}'
+curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/image_operations/resize' -d '{"image_id":"68b43ce0b712c2d5e405b6ee06bccc6e","width":50,"height":50}'
 ```
 
 响应示例：
@@ -944,7 +946,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | right    | num \| null | 右边界  | 否       |      |
 | bottom   | num \| null | 下边界  | 否       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -954,7 +956,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 <summary>请求示例：</summary>
 
 ```bash
-curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/image_operations/crop' -d '{"image_id":"68b43ce0b712c2d5e405b6ee06bccc6e"},"left":100,"top":100,"right":300,"bottom":300}'
+curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/image_operations/crop' -d '{"image_id":"68b43ce0b712c2d5e405b6ee06bccc6e","left":100,"top":100,"right":300,"bottom":300}'
 ```
 
 响应示例：
@@ -977,7 +979,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | -------- | ---- | ------- | -------- | ---- |
 | image_id | str  | 图片 id | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -1010,7 +1012,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | -------- | ---- | ------- | -------- | ---- |
 | image_id | str  | 图片 id | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -1043,7 +1045,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | --------- | --------- | ------------ | -------- | ---- |
 | image_ids | list(str) | 图片 id 列表 | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -1076,7 +1078,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | --------- | --------- | ------------ | -------- | ---- |
 | image_ids | list(str) | 图片 id 列表 | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -1109,7 +1111,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | -------- | ---- | ------- | -------- | ---- |
 | image_id | str  | 图片 id | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段      | 类型      | 内容         | 备注 |
 | --------- | --------- | ------------ | ---- |
@@ -1151,7 +1153,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | image_ids | list(str)     | 图片 id 列表 | 是       |      |
 | duration  | float \| null | 图片帧间隔   | 否       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -1184,7 +1186,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | -------- | ---- | ------- | -------- | ---- |
 | image_id | str  | 图片 id | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |
@@ -1218,7 +1220,7 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/tools/im
 | image_id | str   | 图片 id    | 是       |      |
 | duration | float | 图片帧间隔 | 是       |      |
 
-**json 回复：**
+**JSON 回复：**
 
 | 字段     | 类型 | 内容    | 备注 |
 | -------- | ---- | ------- | ---- |

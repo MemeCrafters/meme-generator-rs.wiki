@@ -11,8 +11,9 @@
 
 * [通过 Web 前端使用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87-Web-%E5%89%8D%E7%AB%AF%E4%BD%BF%E7%94%A8)
 * [通过命令行使用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87%E5%91%BD%E4%BB%A4%E8%A1%8C%E4%BD%BF%E7%94%A8)
-* [通过 python 程序调用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87-python-%E7%A8%8B%E5%BA%8F%E8%B0%83%E7%94%A8)
-* [通过 api 方式调用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87-api-%E6%96%B9%E5%BC%8F%E8%B0%83%E7%94%A8)
+* [通过 Python 程序调用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87-python-%E7%A8%8B%E5%BA%8F%E8%B0%83%E7%94%A8)
+* [通过 Node.js 程序调用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87-node-%E7%A8%8B%E5%BA%8F%E8%B0%83%E7%94%A8)
+* [通过 API 方式调用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E9%80%9A%E8%BF%87-api-%E6%96%B9%E5%BC%8F%E8%B0%83%E7%94%A8)
 * [接入聊天机器人使用](https://github.com/MemeCrafters/meme-generator-rs/wiki/%E6%8E%A5%E5%85%A5%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BD%BF%E7%94%A8)
 
 ### 预览
