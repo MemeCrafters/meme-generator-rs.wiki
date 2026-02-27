@@ -74,6 +74,39 @@ curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/image/up
 
 </details>
 
+### 上传图片（multipart）
+
+> /image/upload/multipart
+
+**请求方式：** POST
+
+**表单参数：**
+
+| 字段 | 类型 | 内容     | 备注 |
+| ---- | ---- | -------- | ---- |
+| file | file | 图片文件 | 必填 |
+
+**json 回复：**
+
+| 字段     | 类型 | 内容    | 备注 |
+| -------- | ---- | ------- | ---- |
+| image_id | str  | 图片 id |      |
+
+<details>
+<summary>请求示例：</summary>
+
+```bash
+curl -X POST 'http://127.0.0.1:2233/image/upload/multipart' -F 'file=@./test.png'
+```
+
+响应示例：
+
+```json
+{ "image_id": "68b43ce0b712c2d5e405b6ee06bccc6e" }
+```
+
+</details>
+
 ### 获取图片
 
 > /image/:image_id
@@ -126,13 +159,20 @@ curl 'http://127.0.0.1:2233/meme/version'
 
 **请求方式：** GET
 
+**URL 参数：**
+
+| 参数名       | 类型 | 内容     | 是否必要 | 备注                                                                                                                                                                                                          |
+| ------------ | ---- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| sort_by      | str  | 排序方式 | 否       | 可选项：`key`（按表情名排序）、`keywords`（按表情关键词排序）、`keywords_pinyin`（按表情关键词拼音排序）、`date_created`（按表情创建时间排序）、`date_modified`（按表情修改时间排序），默认值：`key` |
+| sort_reverse | bool | 是否倒序 | 否       | 默认值：`false`                                                                                                                                                                                               |
+
 **json 回复：** list(str)
 
 <details>
 <summary>请求示例：</summary>
 
 ```bash
-curl 'http://127.0.0.1:2233/meme/keys'
+curl 'http://127.0.0.1:2233/meme/keys?sort_by=keywords_pinyin&sort_reverse=false'
 ```
 
 响应示例：
@@ -159,6 +199,13 @@ curl 'http://127.0.0.1:2233/meme/keys'
 > /meme/infos
 
 **请求方式：** GET
+
+**URL 参数：**
+
+| 参数名       | 类型 | 内容     | 是否必要 | 备注                                                                                                                                                                                                          |
+| ------------ | ---- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| sort_by      | str  | 排序方式 | 否       | 可选项：`key`（按表情名排序）、`keywords`（按表情关键词排序）、`keywords_pinyin`（按表情关键词拼音排序）、`date_created`（按表情创建时间排序）、`date_modified`（按表情修改时间排序），默认值：`key` |
+| sort_reverse | bool | 是否倒序 | 否       | 默认值：`false`                                                                                                                                                                                               |
 
 **json 回复：** list(`MemeInfo`)
 
@@ -233,7 +280,7 @@ curl 'http://127.0.0.1:2233/meme/keys'
 <summary>请求示例：</summary>
 
 ```bash
-curl 'http://127.0.0.1:2233/meme/infos'
+curl 'http://127.0.0.1:2233/meme/infos?sort_by=keywords_pinyin&sort_reverse=false'
 ```
 
 响应示例：
@@ -508,13 +555,19 @@ curl 'http://127.0.0.1:2233/memes/petpet/info'
 
 > /memes/:key/preview
 
-**请求方式：** GET
+**请求方式：** GET / POST
 
 **路径参数：**
 
 | 参数名 | 类型 | 内容   | 备注 |
 | ------ | ---- | ------ | ---- |
 | key    | str  | 表情名 |      |
+
+**POST 表单参数：**
+
+| 参数名  | 类型                | 内容     | 是否必要 | 备注 |
+| ------- | ------------------- | -------- | -------- | ---- |
+| options | dict(str, `object`) | 预览选项 | 否       | 同对应表情的 options |
 
 **json 回复：**
 
@@ -527,6 +580,12 @@ curl 'http://127.0.0.1:2233/memes/petpet/info'
 
 ```bash
 curl 'http://127.0.0.1:2233/memes/petpet/preview'
+```
+
+POST 请求示例：
+
+```bash
+curl -X POST -H "Content-Type: application/json" 'http://127.0.0.1:2233/memes/petpet/preview' -d '{"options":{"circle":true}}'
 ```
 
 响应示例：
